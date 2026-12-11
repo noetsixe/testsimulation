@@ -544,9 +544,15 @@ function cargarPregunta() {
 function guardarRespuesta(op) {
   respuestasUsuario[preguntaActual]=op; guardarEstado(); renderizarGrid();
 }
+function simularRecargaPagina() {
+  setTimeout(() => {
+    location.reload();
+  }, 400);
+}
 function irAPregunta(i) {
   if(i<0||i>=totalPreguntas)return;
-  preguntaActual=i; guardarEstado(); cargarPregunta();
+  preguntaActual=i; guardarEstado(); 
+  simularRecargaPagina(); // <--- AQUÍ SE RECARGA LA PÁGINA
 }
 document.getElementById('grid-preguntas').addEventListener('click',e=>{
   const tile=e.target.closest('[data-pregunta]'); if(tile) irAPregunta(Number(tile.dataset.pregunta));
