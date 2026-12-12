@@ -570,15 +570,14 @@ function finalizarIntento() {
   let aciertos=0;
   bancoPreguntas.forEach((item,i)=>{if(respuestasUsuario[i]===item.correcta)aciertos++;});
   const nota=(aciertos/totalPreguntas)*100;
-  document.getElementById('texto-calificacion').textContent='Nota: '+nota.toFixed(0)+' / 100';
-  document.getElementById('detalle-respuestas').textContent='Acertaste '+aciertos+' de '+totalPreguntas+' preguntas correctamente.';
-  document.getElementById('content').style.display='none';
-  document.getElementById('pantalla-resultados').style.display='block';
+  
   localStorage.setItem('udabol_nota_final',String(nota));
   localStorage.setItem('udabol_aciertos',String(aciertos));
   localStorage.setItem('udabol_total_preguntas',String(totalPreguntas));
   localStorage.setItem('udabol_ultimo_intento_respuestas',JSON.stringify(respuestasUsuario));
   ['udabol_pregunta_actual','udabol_respuestas','udabol_tiempo_restante'].forEach(k=>localStorage.removeItem(k));
+  
+  window.location.href = 'resultados.html';
 }
 document.getElementById('terminate_attempt_button').addEventListener('click',()=>{
   if(confirm('¿Estás seguro de que deseas terminar el intento y enviar tus respuestas?')) finalizarIntento();
